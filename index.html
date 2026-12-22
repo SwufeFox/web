@@ -1,0 +1,3435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="illuminated" data-spec="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEX SWUFEFOX — The Astral Ledger | Independent Quantitative &amp; Autonomous Systems Lab</title>
+  <meta name="description" content="SwufeFox Research (swufefox.com) — An independent research laboratory working at the intersection of autonomous quantitative alpha discovery, L2 market microstructure, and decoupled multi-agent execution harnesses." />
+  <meta name="theme-color" content="#F2ECE1" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2ECE1'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23141311' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23A83820' stroke-width='1' stroke-dasharray='2 2'/%3E%3Cpolygon points='32,12 48,32 32,52 16,32' fill='none' stroke='%23141311' stroke-width='1.2'/%3E%3Cpolygon points='23,22 32,39 41,22 37,29 32,25 27,29' fill='none' stroke='%23A83820' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23141311'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       I. ALCHEMICAL COLOR REGISTERS & ENGRAVING TOKENS
+       Illuminated (Aged Rag Paper) // Nocturne (Smoked Obsidian & CRT Copper)
+       ========================================================================= */
+    :root {
+      --bg: #F2ECE1;
+      --bg-plate: #ECE4D5;
+      --bg-inset: #E7DEC9;
+      --ink: #141311;
+      --ink-soft: #2D2A25;
+      --accent: #A83820;
+      --accent-dim: rgba(168, 56, 32, 0.14);
+      --accent-wash: rgba(168, 56, 32, 0.055);
+      --muted: #5E584E;
+      --gilt: #8A6B32;
+      --phosphor: #2E5A4B;
+      --phosphor-dim: rgba(46, 90, 75, 0.28);
+      --rule: rgba(20, 19, 17, 0.22);
+      --rule-mid: rgba(20, 19, 17, 0.42);
+      --rule-strong: rgba(20, 19, 17, 0.78);
+      --ghost-ink: rgba(20, 19, 17, 0.16);
+      --grain-opacity: 0.05;
+      --grain-blend: multiply;
+
+      --font-display: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --marginalia-w: 204px;
+      --colophon-h: 46px;
+      --frame-pad: clamp(10px, 1.6vw, 20px);
+    }
+
+    html[data-theme="nocturne"] {
+      --bg: #0A0A09;
+      --bg-plate: #10100E;
+      --bg-inset: #141411;
+      --ink: #E6E0D3;
+      --ink-soft: #C6BFAE;
+      --accent: #D97D48;
+      --accent-dim: rgba(217, 125, 72, 0.22);
+      --accent-wash: rgba(217, 125, 72, 0.07);
+      --muted: #8E877A;
+      --gilt: #C49A52;
+      --phosphor: #527A68;
+      --phosphor-dim: rgba(82, 122, 104, 0.42);
+      --rule: rgba(230, 224, 211, 0.17);
+      --rule-mid: rgba(230, 224, 211, 0.34);
+      --rule-strong: rgba(230, 224, 211, 0.62);
+      --ghost-ink: rgba(230, 224, 211, 0.14);
+      --grain-opacity: 0.08;
+      --grain-blend: screen;
+    }
+
+    /* =========================================================================
+       II. RESET & BASE MANUSCRIPT TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--frame-pad);
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-variant-numeric: oldstyle-nums;
+      line-height: 1.62;
+      transition: background-color 280ms ease, color 280ms ease;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 1px dashed var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Full-bleed procedural copperplate rag / obsidian grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: var(--grain-blend);
+    }
+
+    .grain-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       III. ARCHIVAL BROADSHEET FRAME & PRINTER REGISTRATION MARKS
+       ========================================================================= */
+    .broadsheet {
+      position: relative;
+      max-width: 1420px;
+      margin: 0 auto;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg);
+      transition: background-color 280ms ease, border-color 280ms ease;
+    }
+
+    /* Inner secondary hairline (classic broadsheet / debenture double rule) */
+    .broadsheet::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--rule);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Printer Registration Crosshairs pinned to all four corners */
+    .reg-mark {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      pointer-events: none;
+      z-index: 12;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+
+    .reg-mark--tl { top: -9px; left: -9px; }
+    .reg-mark--tr { top: -9px; right: -9px; }
+    .reg-mark--bl { bottom: -9px; left: -9px; }
+    .reg-mark--br { bottom: -9px; right: -9px; }
+
+    /* =========================================================================
+       IV. TOP COLOPHON & INSTRUMENTATION BAR
+       ========================================================================= */
+    .top-colophon {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 20px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 280ms ease, border-color 280ms ease;
+    }
+
+    .colophon-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .colophon-brand__code {
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .colophon-brand__title {
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .colophon-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .engraved-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--rule-mid);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: transparent;
+      white-space: nowrap;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+
+    .engraved-switch:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .engraved-switch[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-wash);
+      color: var(--accent);
+    }
+
+    .switch-reticle {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border: 1px solid currentColor;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .engraved-switch[aria-pressed="true"] .switch-reticle::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background-color: currentColor;
+    }
+
+    .theme-token {
+      opacity: 0.45;
+      transition: opacity 180ms ease;
+    }
+
+    html[data-theme="illuminated"] .theme-token--day,
+    html[data-theme="nocturne"] .theme-token--night {
+      opacity: 1;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       V. MASTHEAD & GUILLOCHÉ SECURITY LATHE FRIEZE
+       ========================================================================= */
+    .masthead {
+      position: relative;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 18px 28px 16px;
+      background-color: var(--bg);
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .masthead-meta__accent {
+      color: var(--gilt);
+    }
+
+    .masthead-core {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 14px 32px;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.7vw, 4.25rem);
+      line-height: 0.96;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .masthead-title .subtitle-folio {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.98rem, 1.38vw, 1.24rem);
+      letter-spacing: 0.035em;
+      text-transform: none;
+      color: var(--muted);
+    }
+
+    .masthead-stamp {
+      text-align: right;
+      border-left: 1px solid var(--rule);
+      padding-left: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      line-height: 1.65;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .masthead-stamp strong {
+      display: block;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .masthead-mode-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    /* Engraved Banknote / Debenture Guilloché Hairline Frieze */
+    .guilloche-band {
+      margin-top: 13px;
+      padding: 5px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .guilloche-svg {
+      flex: 1;
+      height: 13px;
+      display: block;
+      color: var(--gilt);
+      opacity: 0.58;
+    }
+
+    .epigraph-row {
+      margin-top: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .epigraph {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1rem, 1.36vw, 1.18rem);
+      color: var(--ink-soft);
+      letter-spacing: 0.015em;
+    }
+
+    .epigraph__latin {
+      color: var(--accent);
+      font-style: normal;
+      font-variant-caps: small-caps;
+      letter-spacing: 0.06em;
+    }
+
+    .epigraph-ref {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       VI. PRIMARY BROADSHEET SHELL: MAIN FOLIO + RIGHT MARGINALIA COLUMN
+       ========================================================================= */
+    .folio-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--marginalia-w);
+      align-items: stretch;
+    }
+
+    .folio-main {
+      min-width: 0;
+      border-right: 1px solid var(--rule-strong);
+    }
+
+    /* =========================================================================
+       VII. SECTION § I — ASYMMETRIC GOLDEN-RATIO HERO (1 : 1.618)
+            LEFT: TREATISE PROLOGUE  |  RIGHT: PHASE-SPACE ASTROLABE
+       ========================================================================= */
+    .hero-plate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .hero-treatise {
+      position: relative;
+      padding: 22px 24px 20px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-marker {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+
+    .section-numeral {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-variant-caps: small-caps;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .treatise-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.38rem, 2vw, 1.82rem);
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    /* Zero-layout-shift dual-layer Palimpsest container */
+    .palimpsest-stage {
+      display: grid;
+      position: relative;
+    }
+
+    .palimpsest-layer {
+      grid-area: 1 / 1;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+    }
+
+    .palimpsest-layer--poetic {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .palimpsest-layer--spec {
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Active Spec Mode (global via toggle/Space, or localized via hover on a folio) */
+    html[data-spec="true"] .palimpsest-layer--poetic,
+    .folio-entry.is-scrying .palimpsest-layer--poetic,
+    .hero-treatise.is-scrying .palimpsest-layer--poetic {
+      opacity: 0.13;
+      filter: blur(0.4px);
+      pointer-events: none;
+    }
+
+    html[data-spec="true"] .palimpsest-layer--spec,
+    .folio-entry.is-scrying .palimpsest-layer--spec,
+    .hero-treatise.is-scrying .palimpsest-layer--spec {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    .dropcap-prose {
+      margin: 0 0 13px;
+      font-size: 1.08rem;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      text-align: left;
+    }
+
+    .dropcap-prose::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 2.55rem;
+      line-height: 0.8;
+      padding: 6px 9px 5px 8px;
+      margin: 4px 10px 0 0;
+      color: var(--accent);
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-plate);
+    }
+
+    .prose-body {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .prose-body:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-smallcaps {
+      font-variant-caps: small-caps;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    /* Vermilion Interlinear / Deterministic Spec Layer Styling */
+    .spec-sheet {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.66;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      border-left: 2px solid var(--accent);
+      padding-left: 13px;
+      background: linear-gradient(90deg, var(--accent-wash) 0%, transparent 100%);
+    }
+
+    .spec-sheet__label {
+      display: block;
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--accent-dim);
+    }
+
+    .spec-sheet p {
+      margin: 0 0 9px;
+      color: var(--ink);
+    }
+
+    .spec-sheet p:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-sheet strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .spec-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .spec-list li::before {
+      content: "›";
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Zero-CLS dual-slot grid swap for interlinear metadata & status cues */
+    .scrying-gloss-bar {
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrying-gloss-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .gloss-key {
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gloss-swap {
+      display: inline-grid;
+      justify-items: end;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .gloss-swap--start {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .gloss-swap__poetic,
+    .gloss-swap__spec {
+      grid-area: 1 / 1;
+      transition: opacity 240ms ease;
+    }
+
+    .gloss-swap__poetic {
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .gloss-swap__spec {
+      color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    html[data-spec="true"] .gloss-swap__poetic,
+    .hero-treatise.is-scrying .gloss-swap__poetic,
+    .folio-entry.is-scrying .gloss-swap__poetic {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    html[data-spec="true"] .gloss-swap__spec,
+    .hero-treatise.is-scrying .gloss-swap__spec,
+    .folio-entry.is-scrying .gloss-swap__spec {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scrying-cue {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--rule-mid);
+      color: var(--muted);
+      font-size: 0.61rem;
+      letter-spacing: 0.06em;
+      transition: border-color 220ms ease, color 220ms ease, background-color 220ms ease;
+    }
+
+    .scrying-cue__left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .scrying-cue__left strong {
+      font-weight: 500;
+    }
+
+    .scrying-cue__right {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html[data-spec="true"] .scrying-cue {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-wash);
+    }
+
+    /* =========================================================================
+       VIII. HERO RIGHT CENTERPIECE — INTERACTIVE PHASE-SPACE ASTROLABE
+       ========================================================================= */
+    .hero-astrolabe-plate {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-plate);
+      transition: background-color 280ms ease;
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .attractor-tabs {
+      display: inline-flex;
+      border: 1px solid var(--rule-mid);
+    }
+
+    .attractor-tab {
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-right: 1px solid var(--rule-mid);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .attractor-tab:last-child {
+      border-right: 0;
+    }
+
+    .attractor-tab[aria-pressed="true"] {
+      color: var(--accent);
+      background-color: var(--accent-wash);
+    }
+
+    .astrolabe-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 18px 10px;
+      min-height: 410px;
+      cursor: crosshair;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Structured non-overlapping top & bottom calibration bars around the astrolabe */
+    .chamber-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chamber-bar__right {
+      text-align: right;
+    }
+
+    .astrolabe-instrument {
+      position: relative;
+      width: min(100%, 442px);
+      aspect-ratio: 1 / 1;
+    }
+
+    #astrolabe-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #astrolabe-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Polar telemetry readout strip directly under the astrolabe */
+    .astrolabe-readout {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-cell {
+      padding: 10px 14px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .readout-cell:last-child {
+      border-right: 0;
+    }
+
+    .readout-cell__label {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .readout-cell__value {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .readout-cell__value--accent {
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       IX. SECTION § II — THE THREE FOLIOS (PALIMPSEST SCRYING TREATISE)
+       ========================================================================= */
+    .folios-section {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .band-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg-plate);
+    }
+
+    .band-header__left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .band-header__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.24rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .band-header__hint {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Each Folio follows reverse Golden Ratio (1 : 1.618) index rail + treatise chamber */
+    .folio-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 220ms ease;
+    }
+
+    .folio-entry:last-child {
+      border-bottom: 0;
+    }
+
+    .folio-entry:hover {
+      background-color: var(--accent-wash);
+    }
+
+    .folio-index {
+      padding: 26px 26px 24px 28px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .folio-roman {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .folio-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.28rem, 1.8vw, 1.62rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .folio-subtitle {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .folio-artifacts {
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+    }
+
+    .folio-artifacts__heading {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.59rem;
+    }
+
+    .artifact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink-soft);
+      padding: 2px 0;
+      border-bottom: 1px dotted var(--rule);
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .artifact-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .folio-chamber {
+      padding: 26px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Dedicated fixed-geometry interlinear telemetry ribbon at bottom of each Folio */
+    .interlinear-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .interlinear-datum {
+      opacity: 0.62;
+      transition: opacity 260ms ease, color 260ms ease;
+    }
+
+    html[data-spec="true"] .interlinear-datum,
+    .folio-entry.is-scrying .interlinear-datum {
+      opacity: 1;
+    }
+
+    .interlinear-datum__k {
+      display: block;
+      font-size: 0.57rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .interlinear-datum__v {
+      color: var(--ink);
+      transition: color 240ms ease;
+    }
+
+    html[data-spec="true"] .interlinear-datum__v,
+    .folio-entry.is-scrying .interlinear-datum__v {
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       X. SECTION § III — VERIFICATION LEDGER (PACIOLI DOUBLE-ENTRY TABLE)
+       ========================================================================= */
+    .ledger-section {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .ledger-wrap {
+      padding: 24px 28px 28px;
+    }
+
+    .ledger-prologue {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 16px;
+    }
+
+    .ledger-prologue p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    .ledger-balance-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gilt);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .double-entry-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 3px double var(--rule-strong);
+      border-bottom: 3px double var(--rule-strong);
+    }
+
+    .double-entry-table thead th {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background-color: var(--bg-plate);
+    }
+
+    .double-entry-table thead th:last-child,
+    .double-entry-table tbody td:last-child,
+    .double-entry-table tfoot td:last-child {
+      border-right: 0;
+    }
+
+    .double-entry-table tbody td {
+      padding: 13px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .double-entry-table tbody tr:hover {
+      background-color: var(--accent-wash);
+    }
+
+    .ledger-domain {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .ledger-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .ledger-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .ledger-signal {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-horizon {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      white-space: nowrap;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .double-entry-table tfoot td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background-color: var(--bg-plate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .double-entry-table tfoot strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       XI. SECTION § IV — INDEX CODICUM (ARCHIVAL REPOSITORY CATALOGUE)
+       ========================================================================= */
+    .codicum-section {
+      padding: 24px 28px 28px;
+    }
+
+    .codicum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-mid);
+      border-left: 1px solid var(--rule);
+    }
+
+    .codex-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 180ms ease;
+    }
+
+    .codex-item:hover {
+      background-color: var(--accent-wash);
+    }
+
+    .codex-item__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .codex-item__name {
+      margin: 2px 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .codex-item:hover .codex-item__name {
+      color: var(--accent);
+    }
+
+    .codex-item__desc {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       XII. RIGHT VERTICAL MARGINALIA — L2 ORDER-BOOK SEISMOGRAPH
+       ========================================================================= */
+    .marginalia {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-plate);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 280ms ease;
+    }
+
+    .marginalia-sticky {
+      position: sticky;
+      top: var(--colophon-h, 46px);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--colophon-h, 46px));
+      min-height: 520px;
+      max-height: 920px;
+    }
+
+    .marginalia-head {
+      padding: 11px 12px 10px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.59rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .marginalia-head strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .seismograph-well {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #seismograph-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .seismograph-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.54rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .marginalia-metrics {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      gap: 7px;
+      font-size: 0.6rem;
+    }
+
+    .m-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .m-row__k {
+      color: var(--muted);
+      letter-spacing: 0.07em;
+    }
+
+    .m-row__v {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .m-row__v--alert {
+      color: var(--accent);
+    }
+
+    .marginalia-invariants {
+      padding: 10px 10px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.52rem;
+      line-height: 1.45;
+      letter-spacing: 0.015em;
+      color: var(--muted);
+    }
+
+    .invariant-line {
+      padding-left: 6px;
+      border-left: 1px solid var(--rule-mid);
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invariant-line--active {
+      border-left-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .shock-trigger {
+      margin: 0 10px 12px;
+      padding: 6px 8px;
+      border: 1px solid var(--rule-mid);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    }
+
+    .shock-trigger:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-wash);
+    }
+
+    /* =========================================================================
+       XIII. FOOTER / ARCHIVAL COLOPHON
+       ========================================================================= */
+    .colophon-footer {
+      border-top: 1px solid var(--rule-strong);
+      padding: 24px 28px 26px;
+      background-color: var(--bg);
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px 28px;
+    }
+
+    .fox-seal {
+      width: 54px;
+      height: 54px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .colophon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--rule-mid);
+      color: var(--ink);
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .colophon-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .colophon-link__prefix {
+      color: var(--muted);
+    }
+
+    .colophon-motto {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .colophon-imprint {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.75;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .colophon-imprint strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       XIV. RESPONSIVE NARROW SCROLLS (TABLET & MOBILE 390x844)
+       ========================================================================= */
+    @media (max-width: 1120px) {
+      .folio-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .folio-main {
+        border-right: 0;
+      }
+
+      .marginalia {
+        border-top: 1px solid var(--rule-strong);
+      }
+
+      .marginalia-sticky {
+        position: static;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .seismograph-well {
+        height: 132px;
+        min-height: 132px;
+      }
+
+      .marginalia-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .marginalia-invariants {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-plate,
+      .folio-entry {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-treatise,
+      .folio-index {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .masthead-core {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .masthead-stamp {
+        text-align: left;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 10px;
+      }
+
+      .colophon-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .colophon-imprint {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 10px;
+      }
+
+      .top-colophon {
+        padding: 8px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .colophon-brand {
+        justify-content: space-between;
+      }
+
+      .colophon-brand__title {
+        font-size: 0.62rem;
+      }
+
+      .colophon-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .engraved-switch {
+        justify-content: center;
+        padding: 6px 6px;
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+      }
+
+      .switch-full-label {
+        display: none;
+      }
+
+      .masthead {
+        padding: 18px 16px 16px;
+      }
+
+      .masthead-title {
+        font-size: 2.15rem;
+        letter-spacing: 0.05em;
+      }
+
+      .hero-treatise,
+      .folio-index,
+      .folio-chamber,
+      .ledger-wrap,
+      .codicum-section,
+      .colophon-footer {
+        padding: 18px 16px;
+      }
+
+      .band-header,
+      .plate-header {
+        padding: 11px 16px;
+      }
+
+      .astrolabe-stage {
+        min-height: 0;
+        padding: 12px 12px 14px;
+        gap: 10px;
+      }
+
+      .chamber-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        font-size: 0.54rem;
+      }
+
+      .chamber-bar__right {
+        text-align: left;
+      }
+
+      .astrolabe-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .readout-cell:nth-child(2) {
+        border-right: 0;
+      }
+
+      .readout-cell:nth-child(1),
+      .readout-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .interlinear-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .codicum-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .marginalia-metrics,
+      .marginalia-invariants {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      /* Mobile archival ledger transforms cleanly into stacked double-entry cards with hairline dividers */
+      .double-entry-table,
+      .double-entry-table thead,
+      .double-entry-table tbody,
+      .double-entry-table tfoot,
+      .double-entry-table tr,
+      .double-entry-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .double-entry-table thead {
+        display: none;
+      }
+
+      .double-entry-table tbody tr {
+        border-bottom: 1px solid var(--rule-mid);
+        padding: 10px 0;
+      }
+
+      .double-entry-table tbody td {
+        border: 0;
+        padding: 5px 2px;
+      }
+
+      .double-entry-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .double-entry-table tfoot td {
+        border-right: 0;
+        border-top: 1px solid var(--rule);
+        padding: 7px 6px;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .switch-short-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Procedural SVG Copperplate / Rag Paper Fiber Grain -->
+  <svg class="grain-defs" aria-hidden="true">
+    <defs>
+      <filter id="engraving-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="monoNoise" />
+        <feComponentTransfer in="monoNoise">
+          <feFuncR type="linear" slope="1.25" intercept="-0.12" />
+          <feFuncG type="linear" slope="1.25" intercept="-0.12" />
+          <feFuncB type="linear" slope="1.25" intercept="-0.12" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <svg class="grain-overlay" aria-hidden="true">
+    <rect width="100%" height="100%" filter="url(#engraving-grain)" />
+  </svg>
+
+  <div class="broadsheet" id="broadsheet-root">
+    <!-- Four Corner Printer Registration Marks -->
+    <svg class="reg-mark reg-mark--tl" viewBox="0 0 17 17" aria-hidden="true">
+      <line x1="8.5" y1="0" x2="8.5" y2="17" stroke="currentColor" stroke-width="0.9" />
+      <line x1="0" y1="8.5" x2="17" y2="8.5" stroke="currentColor" stroke-width="0.9" />
+      <circle cx="8.5" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="0.75" />
+    </svg>
+    <svg class="reg-mark reg-mark--tr" viewBox="0 0 17 17" aria-hidden="true">
+      <line x1="8.5" y1="0" x2="8.5" y2="17" stroke="currentColor" stroke-width="0.9" />
+      <line x1="0" y1="8.5" x2="17" y2="8.5" stroke="currentColor" stroke-width="0.9" />
+      <circle cx="8.5" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="0.75" />
+    </svg>
+    <svg class="reg-mark reg-mark--bl" viewBox="0 0 17 17" aria-hidden="true">
+      <line x1="8.5" y1="0" x2="8.5" y2="17" stroke="currentColor" stroke-width="0.9" />
+      <line x1="0" y1="8.5" x2="17" y2="8.5" stroke="currentColor" stroke-width="0.9" />
+      <circle cx="8.5" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="0.75" />
+    </svg>
+    <svg class="reg-mark reg-mark--br" viewBox="0 0 17 17" aria-hidden="true">
+      <line x1="8.5" y1="0" x2="8.5" y2="17" stroke="currentColor" stroke-width="0.9" />
+      <line x1="0" y1="8.5" x2="17" y2="8.5" stroke="currentColor" stroke-width="0.9" />
+      <circle cx="8.5" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="0.75" />
+    </svg>
+
+    <!-- =====================================================================
+         TOP COLOPHON & MECHANICAL INSTRUMENT SWITCHES
+         ===================================================================== -->
+    <nav class="top-colophon" aria-label="Manuscript instruments">
+      <div class="colophon-brand">
+        <span class="colophon-brand__code">CODEX SWUFEFOX</span>
+        <span class="colophon-brand__title">// INDEPENDENT QUANTITATIVE &amp; AUTONOMOUS SYSTEMS LAB</span>
+      </div>
+      <div class="colophon-controls">
+        <button
+          type="button"
+          class="engraved-switch"
+          id="btn-spec-toggle"
+          aria-pressed="false"
+          title="Hold Space or click to reveal deterministic engineering specifications"
+        >
+          <span class="switch-reticle" aria-hidden="true"></span>
+          <span class="switch-full-label">[ HOLD SPACE OR TOGGLE: REVEAL DETERMINISTIC SPEC ]</span>
+          <span class="switch-short-label">[ REVEAL SPEC ]</span>
+        </button>
+
+        <button
+          type="button"
+          class="engraved-switch"
+          id="btn-theme-toggle"
+          aria-pressed="false"
+          title="Toggle between Illuminated Rag Paper and Nocturne Obsidian mode (Key: T)"
+        >
+          <span>[ <span class="theme-token theme-token--day">ILLUMINATED</span> // <span class="theme-token theme-token--night">NOCTURNE</span> ]</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         MASTHEAD — RENAISSANCE FOLIO MEETS BUBBLE-ERA DEBENTURE FILIGREE
+         ===================================================================== -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>MS. SF-MMXXVI · FOL. I–IV · PROPORTIO DIVINA 1 : 1.618</span>
+        <span class="masthead-meta__accent">SERIES: KABUTOCHO 1989.12.29 — CHENGDU 2026</span>
+        <span>DOMAIN: SWUFEFOX.COM // GITHUB.COM/SWUFEFOX</span>
+      </div>
+
+      <div class="masthead-core">
+        <h1 class="masthead-title">
+          SwufeFox Research
+          <span class="subtitle-folio">The Astral Ledger — On Stochastic Drift, Microstructure Cavities &amp; Falsifiable Harnesses</span>
+        </h1>
+        <div class="masthead-stamp">
+          <strong>PLATE I · LIVING PALIMPSEST</strong>
+          <span>EPOCH CALIBRATION: ZERO LOOKAHEAD</span><br />
+          <span class="masthead-mode-row">
+            <span>MODE:</span>
+            <span class="gloss-swap">
+              <span class="gloss-swap__poetic">POETIC MANUSCRIPT</span>
+              <span class="gloss-swap__spec" id="masthead-spec-label">DETERMINISTIC SPEC</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Engraved Guilloché Security-Lathe Hairline Frieze -->
+      <div class="guilloche-band" aria-hidden="true">
+        <svg class="guilloche-svg" id="guilloche-svg" viewBox="0 0 1200 18" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="epigraph-row">
+        <p class="epigraph">
+          &ldquo;<span class="epigraph__latin">Pondere, Mensura, Numero</span> &mdash; Against Stochastic Drift, Only Falsifiable Harnesses Endure.&rdquo;
+        </p>
+        <span class="epigraph-ref">AFTER L. PACIOLI (1494 / 1509) &middot; DOUBLE-ENTRY DIAGNOSTIC INVARIANT</span>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         PRIMARY BROADSHEET BODY: LEFT MAIN FOLIO + RIGHT MARGINALIA COLUMN
+         ===================================================================== -->
+    <div class="folio-shell">
+      <main class="folio-main">
+
+        <!-- ===================================================================
+             § I — HERO ASYMMETRIC PLATE (1 : 1.618)
+             =================================================================== -->
+        <section class="hero-plate" aria-labelledby="prologue-heading">
+          <!-- Left Golden Column (1fr): Philosophical Treatise + Scrying Lens -->
+          <article class="hero-treatise" id="hero-treatise" data-scry-zone>
+            <div>
+              <div class="section-marker">
+                <span class="section-numeral">&sect; I &middot; Prolegomena</span>
+                <span class="section-code">FOLIO 001 / RATIO &Phi;</span>
+              </div>
+
+              <h2 class="treatise-heading" id="prologue-heading">
+                Of Brass Sextants in Non-Stationary Seas
+              </h2>
+
+              <!-- Dual-Layer Palimpsest Stage (Zero Layout Shift via shared CSS Grid cell) -->
+              <div class="palimpsest-stage">
+                <div class="palimpsest-layer palimpsest-layer--poetic">
+                  <p class="dropcap-prose">
+                    Markets do not slumber in Euclidean calm; they breathe in golden fevers and sudden droughts. From the gilded ticker-tape delirium of late-century Tokyo to the sub-millisecond queues of modern matching engines, every price is a trembling treaty inked upon water&mdash;dissolved the instant an unguarded conjecture leans its weight upon the glass.
+                  </p>
+                  <p class="prose-body">
+                    <span class="prose-smallcaps">SwufeFox Research</span> inscribes a boundary between two temperaments: the dreaming stochastic intelligence that roams syntax labyrinths through forty-eight-hour vigils, and the austere clockwork harness that judges every hypothesis by weight, measure, and number. What survives the brass astrolabe enters the ledger; all else returns to ether.
+                  </p>
+                </div>
+
+                <div class="palimpsest-layer palimpsest-layer--spec" aria-hidden="true">
+                  <div class="spec-sheet">
+                    <span class="spec-sheet__label">INSPECTOR OVERLAY // LABORATORY ARCHITECTURE SUMMARY</span>
+                    <p>
+                      <strong>SwufeFox Research</strong> is an independent quantitative finance &amp; autonomous systems laboratory (originating at SWUFE, Chengdu) building falsifiable research harnesses across three deterministic boundaries:
+                    </p>
+                    <ul class="spec-list">
+                      <li><span><strong>Alpha Synthesis:</strong> Multi-region equity panels (USA / EUR / APAC) with strict point-in-time neutrality, turnover penalty, and zero-lookahead diagnostic ledgers.</span></li>
+                      <li><span><strong>L2 Microstructure:</strong> CEX &amp; DEX perpetual tick simulators capturing endogenous liquidity withdrawal, funding divergence, and collateral constraints.</span></li>
+                      <li><span><strong>Decoupled Agents:</strong> Event-native asynchronous runtimes separating 48h+ LLM hypothesis generation from sandboxed numerical verification.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zero-CLS dual-slot interlinear calibration telemetry -->
+            <div class="scrying-gloss-bar">
+              <div class="scrying-gloss-row">
+                <span class="gloss-key">ARCHITECTURE</span>
+                <span class="gloss-swap">
+                  <span class="gloss-swap__poetic">PALIMPSEST // LIVING VELLUM</span>
+                  <span class="gloss-swap__spec">DECOUPLED EVENT-BUS + SANDBOX</span>
+                </span>
+              </div>
+              <div class="scrying-gloss-row">
+                <span class="gloss-key">PROTOCOL</span>
+                <span class="gloss-swap">
+                  <span class="gloss-swap__poetic">PONDERE &middot; MENSURA &middot; NUMERO</span>
+                  <span class="gloss-swap__spec">OOS SHARPE &middot; ZERO LOOKAHEAD &middot; L2</span>
+                </span>
+              </div>
+              <div class="scrying-gloss-row">
+                <span class="gloss-key">HORIZON</span>
+                <span class="gloss-swap">
+                  <span class="gloss-swap__poetic">1989 BUBBLE ECHO &rarr; 2026 TICK</span>
+                  <span class="gloss-swap__spec">48H+ ASYNC LOOPS // 49 REPOS</span>
+                </span>
+              </div>
+              <div class="scrying-cue" id="hero-scrying-cue">
+                <span class="scrying-cue__left">
+                  <span>LENS:</span>
+                  <span class="gloss-swap gloss-swap--start">
+                    <strong class="gloss-swap__poetic">POETIC MANUSCRIPT</strong>
+                    <strong class="gloss-swap__spec">DETERMINISTIC SPEC</strong>
+                  </span>
+                </span>
+                <span class="scrying-cue__right">HOLD [SPACE] / HOVER</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Golden Column (1.618fr): Interactive Celestial Phase-Space Astrolabe -->
+          <div class="hero-astrolabe-plate">
+            <div class="plate-header">
+              <span>TABULA CAELESTIS // PHASE-SPACE ASTROLABE (RK4 TANGENT INTEGRATOR)</span>
+              <div class="attractor-tabs" role="group" aria-label="Select strange attractor">
+                <button type="button" class="attractor-tab" id="btn-attractor-lorenz" aria-pressed="true">LORENZ &middot; 63</button>
+                <button type="button" class="attractor-tab" id="btn-attractor-rossler" aria-pressed="false">R&Ouml;SSLER &middot; 76</button>
+              </div>
+            </div>
+
+            <div class="astrolabe-stage" id="astrolabe-stage" title="Move cursor across the brass astrolabe to tilt the 3D phase-space projection and lock polar sextant coordinates">
+              <div class="chamber-bar chamber-bar--top">
+                <span id="chamber-eq">dx/dt = &sigma;(y &minus; x) &middot; &sigma;=10 &rho;=28 &beta;=8/3</span>
+                <span class="chamber-bar__right">STEREOGRAPHIC ECLIPTIC &middot; RATIOS 1 : &Phi; : &radic;2</span>
+              </div>
+
+              <div class="astrolabe-instrument" id="astrolabe-instrument">
+                <canvas id="astrolabe-canvas" aria-label="Real-time 3D strange attractor projected onto a Renaissance celestial astrolabe"></canvas>
+                <svg id="astrolabe-svg" viewBox="-20 -20 640 640" aria-hidden="true"></svg>
+              </div>
+
+              <div class="chamber-bar chamber-bar--bottom">
+                <span id="chamber-projection">YAW +0.0&deg; &middot; PITCH +0.0&deg;</span>
+                <span class="chamber-bar__right">BENETTIN &delta;x &middot; 60FPS DPR-LOCKED</span>
+              </div>
+            </div>
+
+            <div class="astrolabe-readout" aria-live="off">
+              <div class="readout-cell">
+                <span class="readout-cell__label">Polar Radius (r)</span>
+                <span class="readout-cell__value" id="readout-r">0.6180 AU</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-cell__label">Azimuth (&theta;)</span>
+                <span class="readout-cell__value" id="readout-theta">042.4&deg; &middot; I</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-cell__label">Lyapunov (&lambda;_max)</span>
+                <span class="readout-cell__value readout-cell__value--accent" id="readout-lambda">+0.9056</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-cell__label">Sextant Lock</span>
+                <span class="readout-cell__value" id="readout-lock">SIDEREAL DRIFT</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             § II — THE THREE FOLIOS (PALIMPSEST SCRYING MECHANISM)
+             =================================================================== -->
+        <section class="folios-section" aria-labelledby="folios-heading">
+          <div class="band-header">
+            <div class="band-header__left">
+              <span class="section-numeral">&sect; II</span>
+              <h2 class="band-header__title" id="folios-heading">Research Folios &mdash; The Palimpsest Glosses</h2>
+            </div>
+            <span class="band-header__hint">HOVER ANY FOLIO OR HOLD [SPACE] TO DEVELOP INTERLINEAR ENGINEERING SPECS</span>
+          </div>
+
+          <!-- FOLIO I -->
+          <article class="folio-entry" data-scry-zone>
+            <div class="folio-index">
+              <div>
+                <div class="folio-roman">
+                  <span>FOLIO I // &sect; II.I</span>
+                  <span>PANEL: USA · EUR · APAC</span>
+                </div>
+                <h3 class="folio-title">Cross-Sectional Alpha &amp; Diagnostic Ledgers</h3>
+                <p class="folio-subtitle">On magnetic inversions of retail crowding and the accounting of ephemeral equity edge.</p>
+              </div>
+              <div class="folio-artifacts">
+                <span class="folio-artifacts__heading">Archival Artifacts</span>
+                <a class="artifact-link" href="https://github.com/SwufeFox/alpha-lab" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/alpha-lab</span>
+                  <span>&nearr;</span>
+                </a>
+                <a class="artifact-link" href="https://github.com/SwufeFox/crowding-sign" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/crowding-sign</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="folio-chamber">
+              <div class="palimpsest-stage">
+                <div class="palimpsest-layer palimpsest-layer--poetic">
+                  <p class="prose-body">
+                    Across the quiet meridian joining Shanghai, Tokyo, London, and Manhattan, the same crowded gesture reverses its sign like a sextant carried past the magnetic pole. What glows as momentum beneath institutional vaults curdles into mean-reverting fever wherever the marginal pricer trades by sentiment alone.
+                  </p>
+                  <p class="prose-body">
+                    We distrust seductive curves drawn in hindsight. Each candidate alpha is audited as a Florentine merchant audits silver: entered into a ruthless diagnostic ledger where look-ahead leakage is a mortal sin, turnover taxes every illusion, and survival is measured only beyond the velvet curtain of out-of-sample time.
+                  </p>
+                </div>
+
+                <div class="palimpsest-layer palimpsest-layer--spec" aria-hidden="true">
+                  <div class="spec-sheet">
+                    <span class="spec-sheet__label">SPECIFICATION // FOLIO I — CROSS-SECTIONAL ALPHA ENGINE</span>
+                    <ul class="spec-list">
+                      <li><span><strong>Programmatic Factor Synthesis:</strong> Local-first alpha research pipeline (<code>alpha-lab</code>) across <strong>USA, EUR, and APAC</strong> equity panels with sector/beta/size neutralization and strict point-in-time data gates.</span></li>
+                      <li><span><strong>Diagnostic Invariance:</strong> Enforced out-of-sample Sharpe retention, turnover-adjusted net IR, maximum drawdown ceilings, and automated <code>LOOKAHEAD == 0.000</code> temporal shift audits.</span></li>
+                      <li><span><strong>Empirical Polarity Finding:</strong> Reproducible four-market crowding study (<code>crowding-sign</code>) demonstrating marginal-pricer sign flips across A-shares (<code>t = -1.3</code>), S&amp;P 500 (<code>t = +1.9</code>), and crypto majors (<code>t = -2.6</code>).</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="interlinear-strip">
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">UNIVERSE COVERAGE</span>
+                  <span class="interlinear-datum__v">USA / EUR / APAC PANELS</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">AUDIT INVARIANT</span>
+                  <span class="interlinear-datum__v">ZERO-LOOKAHEAD &middot; OOS SHARPE</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">CROWDING SIGN</span>
+                  <span class="interlinear-datum__v">CN -1.3 / US +1.9 / CR -2.6</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FOLIO II -->
+          <article class="folio-entry" data-scry-zone>
+            <div class="folio-index">
+              <div>
+                <div class="folio-roman">
+                  <span>FOLIO II // &sect; II.II</span>
+                  <span>DEPTH: CEX &middot; DEX L2</span>
+                </div>
+                <h3 class="folio-title">Microstructure &amp; Arbitrage Bounds</h3>
+                <p class="folio-subtitle">On phantom order-book cathedrals, endogenous quote flight, and the geometry of slippage decay.</p>
+              </div>
+              <div class="folio-artifacts">
+                <span class="folio-artifacts__heading">Archival Artifacts</span>
+                <a class="artifact-link" href="https://github.com/SwufeFox/kenlet-v1" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/kenlet-v1</span>
+                  <span>&nearr;</span>
+                </a>
+                <a class="artifact-link" href="https://github.com/SwufeFox/Liulin-Electronic-Exchange" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/Liulin-Electronic-Exchange</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="folio-chamber">
+              <div class="palimpsest-stage">
+                <div class="palimpsest-layer palimpsest-layer--poetic">
+                  <p class="prose-body">
+                    The limit order book is a mirage built from conditional promises. Seen from afar, its bid and ask colonnades stand as solid as Ginza marble in 1989; yet the instant an aggressor crosses the spread, resting liquidity retreats like tidewater pulled before a quake&mdash;leaving only ghost cancellations and widened fracture lines.
+                  </p>
+                  <p class="prose-body">
+                    Between centralized matching engines and on-chain perpetual vaults, funding rates bend like stressed copper wire. Our simulators refuse the fiction of infinite depth: every fill pays the true tax of queue priority, collateral friction, and endogenous market-maker flight.
+                  </p>
+                </div>
+
+                <div class="palimpsest-layer palimpsest-layer--spec" aria-hidden="true">
+                  <div class="spec-sheet">
+                    <span class="spec-sheet__label">SPECIFICATION // FOLIO II — L2 MICROSTRUCTURE &amp; ARBITRAGE</span>
+                    <ul class="spec-list">
+                      <li><span><strong>L2 Tick Replay Harness:</strong> High-resolution <strong>CEX &amp; on-chain DEX perpetual futures</strong> order-book simulator with deterministic event ordering, matching-engine latency envelopes, and queue-depletion accounting.</span></li>
+                      <li><span><strong>Endogenous Liquidity Withdrawal:</strong> Models adverse-selection quote pullbacks, sudden depth thinning under toxic taker flow, and nonlinear impact/slippage decay curves.</span></li>
+                      <li><span><strong>Arbitrage &amp; Margin Bounds:</strong> Tracks cross-venue funding-rate divergence, cross-margin collateral lockups, liquidation cascade risk, and three-layer adaptive execution control (<code>kenlet-v1</code> / <code>newBeing-Go</code>).</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="interlinear-strip">
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">EXECUTION SURFACE</span>
+                  <span class="interlinear-datum__v">CEX + ON-CHAIN DEX PERPS</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">FRICTION MODEL</span>
+                  <span class="interlinear-datum__v">L2 TICK SLIPPAGE &amp; FUNDING</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">STRESS REGIME</span>
+                  <span class="interlinear-datum__v">ENDOGENOUS LIQ WITHDRAWAL</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FOLIO III -->
+          <article class="folio-entry" data-scry-zone>
+            <div class="folio-index">
+              <div>
+                <div class="folio-roman">
+                  <span>FOLIO III // &sect; II.III</span>
+                  <span>HORIZON: 48H+ ASYNC</span>
+                </div>
+                <h3 class="folio-title">Decoupled Asynchronous Agent Runtime</h3>
+                <p class="folio-subtitle">On separating the nocturnal stochastic imagination from the unforgiving brass execution harness.</p>
+              </div>
+              <div class="folio-artifacts">
+                <span class="folio-artifacts__heading">Archival Artifacts</span>
+                <a class="artifact-link" href="https://github.com/SwufeFox/nervipulsa" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/nervipulsa</span>
+                  <span>&nearr;</span>
+                </a>
+                <a class="artifact-link" href="https://github.com/SwufeFox/Qwen-TensorSemantics" target="_blank" rel="noopener noreferrer">
+                  <span>SwufeFox/Qwen-TensorSemantics</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="folio-chamber">
+              <div class="palimpsest-stage">
+                <div class="palimpsest-layer palimpsest-layer--poetic">
+                  <p class="prose-body">
+                    A language model left alone in an unguarded chamber grows lyrical about profits it never earned. Throughout the long nocturnal watch, autonomous agents wander corridors of syntax and tensor geometry&mdash;proposing conjectures, rewriting code, and mistaking eloquence for proof unless shackled to an external clock.
+                  </p>
+                  <p class="prose-body">
+                    We therefore cleave cognition from verification. The stochastic mind speaks solely across an asynchronous event bus; beyond that membrane stands a sealed deterministic workbench that executes, records every broken trajectory without flinching, and teaches transformers to perceive raw market tensors as a native tongue.
+                  </p>
+                </div>
+
+                <div class="palimpsest-layer palimpsest-layer--spec" aria-hidden="true">
+                  <div class="spec-sheet">
+                    <span class="spec-sheet__label">SPECIFICATION // FOLIO III — EVENT-NATIVE AGENT HARNESS</span>
+                    <ul class="spec-list">
+                      <li><span><strong>Asynchronous Event-Bus Isolation:</strong> Multi-agent orchestration runtime (<code>nervipulsa</code>) with bounded worker-handler delivery, explicit lifecycle semantics, and strict isolation of <strong>48h+ LLM hypothesis loops</strong> from deterministic sandboxes.</span></li>
+                      <li><span><strong>Failure-Trajectory Capture:</strong> Every syntax fault, runtime exception, backtest blow-up, and invariant breach is archived as structured negative supervision rather than discarded.</span></li>
+                      <li><span><strong>Numerical Tensor Perception:</strong> Modality alignment research (<code>Qwen-TensorSemantics</code>, <code>Qwen-Alpha-20261202</code>) encoding market states as a native non-text modality for transformer architectures.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="interlinear-strip">
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">ORCHESTRATION</span>
+                  <span class="interlinear-datum__v">EVENT-BUS SANDBOX ISOLATION</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">AUTONOMOUS DUTY</span>
+                  <span class="interlinear-datum__v">48H+ BOUNDED WORKER LOOPS</span>
+                </div>
+                <div class="interlinear-datum">
+                  <span class="interlinear-datum__k">PERCEPTION BENCH</span>
+                  <span class="interlinear-datum__v">NATIVE MARKET TENSOR MODALITY</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             § III — THE VERIFICATION LEDGER (PACIOLI DOUBLE-ENTRY BOOKKEEPING)
+             =================================================================== -->
+        <section class="ledger-section" aria-labelledby="ledger-heading">
+          <div class="band-header">
+            <div class="band-header__left">
+              <span class="section-numeral">&sect; III</span>
+              <h2 class="band-header__title" id="ledger-heading">The Verification Ledger &mdash; Double-Entry Audit Matrix</h2>
+            </div>
+            <span class="band-header__hint">VENETIAN METHOD: EVERY CONJECTURE DEBITED AGAINST A FALSIFIABLE HARNESS</span>
+          </div>
+
+          <div class="ledger-wrap">
+            <div class="ledger-prologue">
+              <p>In homage to Luca Pacioli&rsquo;s Venetian double-entry system: no narrative claim is credited to the house until balanced by an immutable deterministic test.</p>
+              <span class="ledger-balance-tag">LEDGER FOL. 1494-2026 // STATUS: RECONCILED</span>
+            </div>
+
+            <table class="double-entry-table">
+              <thead>
+                <tr>
+                  <th scope="col">Conjecture Domain</th>
+                  <th scope="col">Deterministic Harness</th>
+                  <th scope="col">Reward Signal</th>
+                  <th scope="col">Horizon</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Conjecture Domain">
+                    <span class="ledger-domain">I. Cross-Sectional Factor Alpha</span>
+                    <span class="ledger-sub">USA &middot; EUR &middot; APAC Equities</span>
+                  </td>
+                  <td data-label="Deterministic Harness" class="ledger-mono">
+                    Point-in-time panel replay; industry/beta neutralization; strict lookahead invariance trap (<code>&Delta;t &gt; 0</code>)
+                  </td>
+                  <td data-label="Reward Signal" class="ledger-signal">
+                    OOS Net Sharpe &middot; Turnover Decay &middot; Max Drawdown Bound
+                  </td>
+                  <td data-label="Horizon" class="ledger-horizon">
+                    1D &ndash; 20D Rebal
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Conjecture Domain">
+                    <span class="ledger-domain">II. Retail Crowding Polarity</span>
+                    <span class="ledger-sub">A-Shares &middot; S&amp;P 500 &middot; Crypto Majors</span>
+                  </td>
+                  <td data-label="Deterministic Harness" class="ledger-mono">
+                    Public-data cross-regime replication harness controlling for marginal pricer composition &amp; taker flow
+                  </td>
+                  <td data-label="Reward Signal" class="ledger-signal">
+                    Cross-Market t-Stat Inversion &middot; Out-of-Regime Stability
+                  </td>
+                  <td data-label="Horizon" class="ledger-horizon">
+                    Multi-Year Panel
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Conjecture Domain">
+                    <span class="ledger-domain">III. Perpetual L2 Arbitrage Bounds</span>
+                    <span class="ledger-sub">CEX &amp; On-Chain DEX Microstructure</span>
+                  </td>
+                  <td data-label="Deterministic Harness" class="ledger-mono">
+                    Tick-level L2 order-book simulator with endogenous liquidity withdrawal, funding lag &amp; collateral caps
+                  </td>
+                  <td data-label="Reward Signal" class="ledger-signal">
+                    Slippage-Adjusted PnL &middot; Fill Ratio &middot; Tail Margin Survival
+                  </td>
+                  <td data-label="Horizon" class="ledger-horizon">
+                    50ms &ndash; 8H Funding
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Conjecture Domain">
+                    <span class="ledger-domain">IV. Autonomous Research Loops</span>
+                    <span class="ledger-sub">Decoupled Multi-Agent Orchestration</span>
+                  </td>
+                  <td data-label="Deterministic Harness" class="ledger-mono">
+                    <code>nervipulsa</code> event-bus sandbox isolating LLM hypothesis synthesis from worker execution &amp; trace capture
+                  </td>
+                  <td data-label="Reward Signal" class="ledger-signal">
+                    Verified Hypothesis Yield &middot; Zero Uncaught Sandbox Escape
+                  </td>
+                  <td data-label="Horizon" class="ledger-horizon">
+                    48H+ Continuous
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Conjecture Domain">
+                    <span class="ledger-domain">V. Market-State Tensor Perception</span>
+                    <span class="ledger-sub">Cross-Modal Transformer Alignment</span>
+                  </td>
+                  <td data-label="Deterministic Harness" class="ledger-mono">
+                    Controlled synthetic + historical market-tensor probes (<code>Qwen-TensorSemantics</code> / <code>Qwen-Alpha</code>)
+                  </td>
+                  <td data-label="Reward Signal" class="ledger-signal">
+                    Numerical Calibration Error &middot; Structural Regime Recall
+                  </td>
+                  <td data-label="Horizon" class="ledger-horizon">
+                    Epochal Benchmarks
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td><strong>DOUBLE-ENTRY CHECK</strong> // 5 DOMAINS</td>
+                  <td>UNVERIFIED CLAIMS CREDITED: <strong>0.000</strong></td>
+                  <td>LOOKAHEAD INVARIANT: <strong>0.0000</strong></td>
+                  <td>AUDIT: <strong>STRICT</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             § IV — INDEX CODICUM (VERIFIED OPEN-SOURCE REPOSITORY CATALOGUE)
+             =================================================================== -->
+        <section class="codicum-section" aria-labelledby="codicum-heading">
+          <div class="section-marker">
+            <span class="section-numeral" id="codicum-heading">&sect; IV &middot; Index Codicum</span>
+            <span class="section-code">PUBLIC ARCHIVE // GITHUB.COM/SWUFEFOX (49 REPOSITORIES)</span>
+          </div>
+
+          <div class="codicum-grid">
+            <a class="codex-item" href="https://github.com/SwufeFox/alpha-lab" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 01 // QUANTITATIVE RESEARCH</span>
+                  <span>ALPHALAB.SWUFEFOX.COM</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>alpha-lab</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Local-first quantitative alpha research platform and diagnostic ledger inspired by systematic factor laboratories.</p>
+              </div>
+            </a>
+
+            <a class="codex-item" href="https://github.com/SwufeFox/crowding-sign" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 02 // EMPIRICAL FINANCE</span>
+                  <span>PYTHON &middot; REPRODUCIBLE</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>crowding-sign</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Four-market retail crowding polarity study showing how marginal-pricer structure flips factor signs across equities and crypto.</p>
+              </div>
+            </a>
+
+            <a class="codex-item" href="https://github.com/SwufeFox/nervipulsa" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 03 // AGENT RUNTIME</span>
+                  <span>EVENT-NATIVE ORCHESTRATION</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>nervipulsa</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Event-native asynchronous agent runtime with bounded worker-handler delivery and deterministic lifecycle semantics.</p>
+              </div>
+            </a>
+
+            <a class="codex-item" href="https://github.com/SwufeFox/Qwen-TensorSemantics" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 04 // TENSOR PERCEPTION</span>
+                  <span>CROSS-MODAL LLM</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>Qwen-TensorSemantics</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Investigating native numerical tensor understanding and cross-modal market-state alignment in foundation models.</p>
+              </div>
+            </a>
+
+            <a class="codex-item" href="https://github.com/SwufeFox/kenlet-v1" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 05 // EXECUTION SYSTEM</span>
+                  <span>PYTHON &middot; ADAPTIVE CRYPTO</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>kenlet-v1</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Design and implementation of a three-layer adaptive cryptocurrency trading and execution control architecture.</p>
+              </div>
+            </a>
+
+            <a class="codex-item" href="https://github.com/SwufeFox/LearnTransformer-CS336" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="codex-item__top">
+                  <span>CODEX 06 // SYSTEMS PEDAGOGY</span>
+                  <span>LEARNTRANSFORMER.SWUFEFOX.COM</span>
+                </div>
+                <div class="codex-item__name">
+                  <span>LearnTransformer-CS336</span>
+                  <span>&nearr;</span>
+                </div>
+                <p class="codex-item__desc">Strongly-typed architectural reconstruction of trainable Transformers from first principles through bare numerical kernels.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- =====================================================================
+           RIGHT MARGINALIA — LIVE L2 ORDER-BOOK SEISMOGRAPH & INVARIANTS
+           ===================================================================== -->
+      <aside class="marginalia" aria-label="Marginalia L2 Order-Book Seismograph and Invariants">
+        <div class="marginalia-sticky">
+          <div class="marginalia-head">
+            <strong>MARGINALIA</strong>
+            <span>L2 DEPTH SEISMOGRAPH</span><br />
+            <span>ENDOGENOUS LIQ TRACE</span>
+          </div>
+
+          <div class="seismograph-well" id="seismograph-well" title="Click to inject an endogenous liquidity withdrawal shock">
+            <canvas id="seismograph-canvas" aria-label="Live ink-needle seismograph modeling L2 order-book spread tremors and liquidity shocks"></canvas>
+            <div class="seismograph-caption">
+              <span>BID</span>
+              <span>MID</span>
+              <span>ASK</span>
+            </div>
+          </div>
+
+          <div class="marginalia-metrics">
+            <div class="m-row">
+              <span class="m-row__k">EPOCH</span>
+              <span class="m-row__v" id="m-epoch">1797957947</span>
+            </div>
+            <div class="m-row">
+              <span class="m-row__k">SPREAD</span>
+              <span class="m-row__v" id="m-spread">1.42 bp</span>
+            </div>
+            <div class="m-row">
+              <span class="m-row__k">DEPTH OBI</span>
+              <span class="m-row__v" id="m-obi">+0.084</span>
+            </div>
+            <div class="m-row">
+              <span class="m-row__k">REGIME</span>
+              <span class="m-row__v" id="m-regime">LAMINAR</span>
+            </div>
+          </div>
+
+          <div class="marginalia-invariants" id="marginalia-invariants">
+            <div class="invariant-line invariant-line--active" data-inv="0">INVARIANT_01: LOOKAHEAD == 0.000</div>
+            <div class="invariant-line" data-inv="1">INVARIANT_02: FILL == L2_QUEUE</div>
+            <div class="invariant-line" data-inv="2">INVARIANT_03: BUS == ASYNC_48H</div>
+            <div class="invariant-line" data-inv="3">INVARIANT_04: CLAIM == FALSIFIABLE</div>
+          </div>
+
+          <button type="button" class="shock-trigger" id="btn-inject-shock">
+            [ INJECT LIQ SHOCK ]
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =====================================================================
+         FOOTER / ARCHIVAL COLOPHON
+         ===================================================================== -->
+    <footer class="colophon-footer">
+      <div class="colophon-grid">
+        <!-- Engraved Geometric Fox-Octagon Compass Seal -->
+        <svg class="fox-seal" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="0.9" />
+          <circle cx="32" cy="32" r="24.5" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2" />
+          <polygon points="32,5 51,13 59,32 51,51 32,59 13,51 5,32 13,13" fill="none" stroke="currentColor" stroke-width="0.65" opacity="0.6" />
+          <line x1="32" y1="2" x2="32" y2="10" stroke="currentColor" stroke-width="0.8" />
+          <line x1="32" y1="54" x2="32" y2="62" stroke="currentColor" stroke-width="0.8" />
+          <line x1="2" y1="32" x2="10" y2="32" stroke="currentColor" stroke-width="0.8" />
+          <line x1="54" y1="32" x2="62" y2="32" stroke="currentColor" stroke-width="0.8" />
+          <!-- Abstract Geometric Fox Emblem inscribed in Compass -->
+          <polygon points="20,20 27,27 32,24 37,27 44,20 41,34 32,46 23,34" fill="none" stroke="var(--accent)" stroke-width="1.25" />
+          <line x1="27" y1="27" x2="32" y2="46" stroke="currentColor" stroke-width="0.6" opacity="0.7" />
+          <line x1="37" y1="27" x2="32" y2="46" stroke="currentColor" stroke-width="0.6" opacity="0.7" />
+          <circle cx="32" cy="33" r="1.4" fill="var(--accent)" />
+        </svg>
+
+        <div>
+          <div class="colophon-links">
+            <a class="colophon-link" href="https://github.com/SwufeFox" target="_blank" rel="noopener noreferrer">
+              <span class="colophon-link__prefix">GITHUB //</span>
+              <span>github.com/SwufeFox</span>
+            </a>
+            <a class="colophon-link" href="mailto:research@swufefox.com">
+              <span class="colophon-link__prefix">CORRESPONDENCE //</span>
+              <span>research@swufefox.com</span>
+            </a>
+            <a class="colophon-link" href="https://blog.swufefox.com" target="_blank" rel="noopener noreferrer">
+              <span class="colophon-link__prefix">DISPATCH //</span>
+              <span>blog.swufefox.com</span>
+            </a>
+          </div>
+          <p class="colophon-motto">
+            &ldquo;The final variable is yours to change.&rdquo; &mdash; Open-source quantitative &amp; autonomous systems research originating at Southwestern University of Finance and Economics.
+          </p>
+        </div>
+
+        <div class="colophon-imprint">
+          <strong>CODEX SWUFEFOX</strong>
+          <span>ANNO MMXXVI &middot; CHENGDU / GLOBAL</span><br />
+          <span>ALL INVARIANTS PRESERVED</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. THEME & PALIMPSEST SCRYING STATE CONTROLLER
+         ======================================================================= */
+      const root = document.documentElement;
+      const metaTheme = document.getElementById('meta-theme-color');
+      const btnTheme = document.getElementById('btn-theme-toggle');
+      const btnSpec = document.getElementById('btn-spec-toggle');
+      const topColophon = document.querySelector('.top-colophon');
+
+      let specPinned = false;
+      let spaceHeld = false;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function syncColophonOffset() {
+        if (!topColophon) return;
+        const h = Math.ceil(topColophon.getBoundingClientRect().height);
+        if (h > 0) root.style.setProperty('--colophon-h', h + 'px');
+      }
+
+      function getPalette() {
+        const cs = getComputedStyle(root);
+        return {
+          bg: cs.getPropertyValue('--bg').trim(),
+          bgPlate: cs.getPropertyValue('--bg-plate').trim(),
+          ink: cs.getPropertyValue('--ink').trim(),
+          inkSoft: cs.getPropertyValue('--ink-soft').trim(),
+          accent: cs.getPropertyValue('--accent').trim(),
+          muted: cs.getPropertyValue('--muted').trim(),
+          gilt: cs.getPropertyValue('--gilt').trim(),
+          phosphor: cs.getPropertyValue('--phosphor').trim(),
+          rule: cs.getPropertyValue('--rule').trim(),
+          isNocturne: root.getAttribute('data-theme') === 'nocturne'
+        };
+      }
+
+      let palette = getPalette();
+
+      function applyTheme(theme) {
+        const isNocturne = theme === 'nocturne';
+        root.setAttribute('data-theme', isNocturne ? 'nocturne' : 'illuminated');
+        btnTheme.setAttribute('aria-pressed', String(isNocturne));
+        if (metaTheme) metaTheme.setAttribute('content', isNocturne ? '#0A0A09' : '#F2ECE1');
+        try { localStorage.setItem('swufefox-theme', isNocturne ? 'nocturne' : 'illuminated'); } catch (_) {}
+        palette = getPalette();
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('swufefox-theme');
+        if (savedTheme === 'nocturne' || savedTheme === 'illuminated') {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      btnTheme.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'nocturne' ? 'illuminated' : 'nocturne';
+        applyTheme(next);
+      });
+
+      function syncSpecUI() {
+        const active = specPinned || spaceHeld;
+        root.setAttribute('data-spec', String(active));
+        btnSpec.setAttribute('aria-pressed', String(active));
+
+        document.querySelectorAll('.palimpsest-layer--spec').forEach((el) => {
+          el.setAttribute('aria-hidden', String(!active));
+        });
+      }
+
+      btnSpec.addEventListener('click', () => {
+        specPinned = !specPinned;
+        syncSpecUI();
+      });
+
+      // Localized hover scrying per folio (zero layout shift via CSS Grid dual-slot)
+      document.querySelectorAll('[data-scry-zone]').forEach((zone) => {
+        zone.addEventListener('mouseenter', () => {
+          zone.classList.add('is-scrying');
+        });
+        zone.addEventListener('mouseleave', () => {
+          zone.classList.remove('is-scrying');
+        });
+      });
+
+      // Keyboard controls: Hold Space for Scrying Lens, 'T' for Illuminated/Nocturne
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
+          e.preventDefault();
+          if (!spaceHeld) {
+            spaceHeld = true;
+            syncSpecUI();
+          }
+        } else if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          const next = root.getAttribute('data-theme') === 'nocturne' ? 'illuminated' : 'nocturne';
+          applyTheme(next);
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space' && spaceHeld) {
+          spaceHeld = false;
+          syncSpecUI();
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (spaceHeld) {
+          spaceHeld = false;
+          syncSpecUI();
+        }
+      });
+
+      /* =======================================================================
+         2. PROCEDURAL GUILLOCHÉ SECURITY-LATHE FRIEZE (SVG)
+         ======================================================================= */
+      function buildGuilloche() {
+        const svg = document.getElementById('guilloche-svg');
+        if (!svg) return;
+        const ns = 'http://www.w3.org/2000/svg';
+        const W = 1200;
+        const midY = 9;
+        const layers = [
+          { amp: 6.2, freq: 0.055, phase: 0, opacity: 0.85, width: 0.7 },
+          { amp: 6.2, freq: 0.055, phase: Math.PI, opacity: 0.65, width: 0.6 },
+          { amp: 3.4, freq: 0.11, phase: 0.7, opacity: 0.5, width: 0.5 }
+        ];
+
+        layers.forEach((layer) => {
+          let d = '';
+          for (let x = 0; x <= W; x += 4) {
+            const env = 0.65 + 0.35 * Math.sin((x / W) * Math.PI * 6);
+            const y = midY + Math.sin(x * layer.freq + layer.phase) * layer.amp * env;
+            d += (x === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(2) + ' ';
+          }
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'currentColor');
+          path.setAttribute('stroke-width', String(layer.width));
+          path.setAttribute('opacity', String(layer.opacity));
+          svg.appendChild(path);
+        });
+      }
+      buildGuilloche();
+
+      /* =======================================================================
+         3. PRECISION COPPERPLATE CELESTIAL ASTROLABE (SVG + 3D RK4 CANVAS)
+         ======================================================================= */
+      const astroSvg = document.getElementById('astrolabe-svg');
+      const astroCanvas = document.getElementById('astrolabe-canvas');
+      const astroStage = document.getElementById('astrolabe-stage');
+      const astroInstrument = document.getElementById('astrolabe-instrument');
+      const btnLorenz = document.getElementById('btn-attractor-lorenz');
+      const btnRossler = document.getElementById('btn-attractor-rossler');
+      const chamberEq = document.getElementById('chamber-eq');
+      const chamberProjection = document.getElementById('chamber-projection');
+      const readoutR = document.getElementById('readout-r');
+      const readoutTheta = document.getElementById('readout-theta');
+      const readoutLambda = document.getElementById('readout-lambda');
+      const readoutLock = document.getElementById('readout-lock');
+
+      let ringOuter = null;
+      let ringEcliptic = null;
+      let ringInner = null;
+      let alidadeGroup = null;
+
+      function buildAstrolabeSVG() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const cx = 300;
+        const cy = 300;
+
+        function el(tag, attrs, parent = astroSvg) {
+          const node = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+          parent.appendChild(node);
+          return node;
+        }
+
+        // Static structural celestial rings
+        const staticG = el('g', { stroke: 'var(--ink)', fill: 'none' });
+        el('circle', { cx, cy, r: 288, 'stroke-width': 1.2, opacity: 0.82 }, staticG);
+        el('circle', { cx, cy, r: 280, 'stroke-width': 0.55, opacity: 0.45 }, staticG);
+        el('circle', { cx, cy, r: 254, 'stroke-width': 0.9, opacity: 0.72 }, staticG);
+        el('circle', { cx, cy, r: 248, 'stroke-width': 0.45, opacity: 0.35 }, staticG);
+        el('circle', { cx, cy, r: 196, 'stroke-width': 0.55, 'stroke-dasharray': '2.5 3.5', opacity: 0.42 }, staticG);
+        el('circle', { cx, cy, r: 136, 'stroke-width': 0.55, 'stroke-dasharray': '1.5 3', opacity: 0.38 }, staticG);
+        el('circle', { cx, cy, r: 74, 'stroke-width': 0.5, opacity: 0.36 }, staticG);
+
+        // Orthogonal meridian axes
+        el('line', { x1: 12, y1: cy, x2: 588, y2: cy, 'stroke-width': 0.55, opacity: 0.34 }, staticG);
+        el('line', { x1: cx, y1: 12, x2: cx, y2: 588, 'stroke-width': 0.55, opacity: 0.34 }, staticG);
+        // Diagonal 45-deg solstitial lines
+        const dOff = 203;
+        el('line', { x1: cx - dOff, y1: cy - dOff, x2: cx + dOff, y2: cy + dOff, 'stroke-width': 0.4, 'stroke-dasharray': '3 5', opacity: 0.24 }, staticG);
+        el('line', { x1: cx + dOff, y1: cy - dOff, x2: cx - dOff, y2: cy + dOff, 'stroke-width': 0.4, 'stroke-dasharray': '3 5', opacity: 0.24 }, staticG);
+
+        // 360 degree precision graduations + Roman numerals
+        const romans = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+        for (let deg = 0; deg < 360; deg += 2) {
+          const rad = ((deg - 90) * Math.PI) / 180;
+          const isMajor = deg % 30 === 0;
+          const isMed = deg % 10 === 0;
+          const rOut = 280;
+          const rIn = isMajor ? 254 : (isMed ? 268 : 274);
+          el('line', {
+            x1: (cx + Math.cos(rad) * rIn).toFixed(2),
+            y1: (cy + Math.sin(rad) * rIn).toFixed(2),
+            x2: (cx + Math.cos(rad) * rOut).toFixed(2),
+            y2: (cy + Math.sin(rad) * rOut).toFixed(2),
+            'stroke-width': isMajor ? 0.95 : (isMed ? 0.65 : 0.4),
+            opacity: isMajor ? 0.78 : (isMed ? 0.5 : 0.3)
+          }, staticG);
+
+          if (isMajor) {
+            const idx = deg / 30;
+            const tx = cx + Math.cos(rad) * 265;
+            const ty = cy + Math.sin(rad) * 265;
+            // Degree numeral on outer rim
+            const degLabel = el('text', {
+              x: (cx + Math.cos(rad) * 294).toFixed(1),
+              y: (cy + Math.sin(rad) * 294 + 2.5).toFixed(1),
+              'text-anchor': 'middle',
+              'font-family': 'JetBrains Mono, monospace',
+              'font-size': '7.2',
+              fill: 'var(--muted)',
+              stroke: 'none',
+              opacity: 0.85
+            }, staticG);
+            degLabel.textContent = deg + '°';
+
+            // Roman hour/sector inscription inside
+            const romLabel = el('text', {
+              x: (cx + Math.cos(rad + 0.2618) * 267).toFixed(1),
+              y: (cy + Math.sin(rad + 0.2618) * 267 + 3).toFixed(1),
+              'text-anchor': 'middle',
+              'font-family': 'IM Fell English, serif',
+              'font-size': '10',
+              fill: 'var(--ink)',
+              stroke: 'none',
+              opacity: 0.62
+            }, staticG);
+            romLabel.textContent = romans[idx];
+          }
+        }
+
+        // Rotating Group 1: Outer Rete & Inscribed Dodecagon (ratio 1)
+        ringOuter = el('g', { stroke: 'var(--gilt)', fill: 'none', opacity: 0.62 });
+        let dodecaPts = [];
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI * 2) / 12;
+          dodecaPts.push(`${(cx + Math.cos(a) * 246).toFixed(1)},${(cy + Math.sin(a) * 246).toFixed(1)}`);
+        }
+        el('polygon', { points: dodecaPts.join(' '), 'stroke-width': 0.55 }, ringOuter);
+        // Keplerian equilateral triangle inscribed
+        const triPts = [0, 1, 2].map((i) => {
+          const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+          return `${(cx + Math.cos(a) * 246).toFixed(1)},${(cy + Math.sin(a) * 246).toFixed(1)}`;
+        });
+        el('polygon', { points: triPts.join(' '), 'stroke-width': 0.5, 'stroke-dasharray': '4 4', opacity: 0.65 }, ringOuter);
+
+        // Rotating Group 2: Eccentric Ecliptic Ring + Latin Cardinal Mottoes (ratio -Phi)
+        ringEcliptic = el('g', { stroke: 'var(--accent)', fill: 'none', opacity: 0.68 });
+        el('circle', { cx: cx + 22, cy: cy - 14, r: 176, 'stroke-width': 0.85 }, ringEcliptic);
+        el('circle', { cx: cx + 22, cy: cy - 14, r: 168, 'stroke-width': 0.45, 'stroke-dasharray': '2 3' }, ringEcliptic);
+        const mottoes = [
+          { text: 'PONDERE', ang: -90 },
+          { text: 'MENSURA', ang: 0 },
+          { text: 'NUMERO', ang: 90 },
+          { text: 'INVARIANS', ang: 180 }
+        ];
+        mottoes.forEach((m) => {
+          const r = (m.ang * Math.PI) / 180;
+          const x = cx + 22 + Math.cos(r) * 184;
+          const y = cy - 14 + Math.sin(r) * 184;
+          const t = el('text', {
+            x: x.toFixed(1),
+            y: y.toFixed(1),
+            'text-anchor': 'middle',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '7.4',
+            'letter-spacing': '1.6',
+            fill: 'var(--accent)',
+            stroke: 'none',
+            transform: `rotate(${m.ang + 90} ${x.toFixed(1)} ${y.toFixed(1)})`
+          }, ringEcliptic);
+          t.textContent = m.text;
+        });
+
+        // Rotating Group 3: Inner Golden Pentagram / Compass Star (ratio sqrt(2))
+        ringInner = el('g', { stroke: 'var(--ink)', fill: 'none', opacity: 0.45 });
+        const starPts = [];
+        for (let i = 0; i < 5; i++) {
+          const a = ((i * 2) % 5) * ((Math.PI * 2) / 5) - Math.PI / 2;
+          starPts.push(`${(cx + Math.cos(a) * 134).toFixed(1)},${(cy + Math.sin(a) * 134).toFixed(1)}`);
+        }
+        el('polygon', { points: starPts.join(' '), 'stroke-width': 0.55 }, ringInner);
+        el('circle', { cx, cy, r: 134, 'stroke-width': 0.45 }, ringInner);
+
+        // Dynamic Alidade (Sextant Sighting Rule) locked to cursor / trajectory azimuth
+        alidadeGroup = el('g', { stroke: 'var(--accent)', fill: 'none' });
+        el('line', { x1: cx, y1: cy - 252, x2: cx, y2: cy + 252, 'stroke-width': 0.8, opacity: 0.72 }, alidadeGroup);
+        // Sighting vanes at both tips of the alidade
+        el('polygon', { points: `${cx},${cy - 256} ${cx - 4},${cy - 243} ${cx + 4},${cy - 243}`, fill: 'var(--accent)', stroke: 'none', opacity: 0.9 }, alidadeGroup);
+        el('polygon', { points: `${cx},${cy + 256} ${cx - 3.2},${cy + 245} ${cx + 3.2},${cy + 245}`, fill: 'none', 'stroke-width': 0.8, opacity: 0.8 }, alidadeGroup);
+        el('circle', { cx, cy, r: 5.5, fill: 'var(--bg-plate)', 'stroke-width': 1.1 }, alidadeGroup);
+        el('circle', { cx, cy, r: 1.8, fill: 'var(--accent)', stroke: 'none' }, alidadeGroup);
+      }
+
+      buildAstrolabeSVG();
+
+      /* --- Real-time 3D Lorenz / Rössler RK4 Integrator + Benettin Lyapunov Estimator --- */
+      let attractorMode = 'lorenz';
+      const MAX_TRAIL = 1550;
+      const trail = [];
+      let state = { x: 0.1, y: 0.0, z: 24.0 };
+      let shadow = { x: 0.1 + 1e-6, y: 0.0, z: 24.0 };
+      const EPS = 1e-6;
+      let lyapSum = 0;
+      let lyapTime = 0;
+      let lyapEstimate = 0.9056;
+
+      function deriv(p, mode) {
+        if (mode === 'lorenz') {
+          const sigma = 10;
+          const rho = 28;
+          const beta = 8 / 3;
+          return {
+            x: sigma * (p.y - p.x),
+            y: p.x * (rho - p.z) - p.y,
+            z: p.x * p.y - beta * p.z
+          };
+        }
+        // Rössler-76
+        const a = 0.2;
+        const b = 0.2;
+        const c = 5.7;
+        return {
+          x: -p.y - p.z,
+          y: p.x + a * p.y,
+          z: b + p.z * (p.x - c)
+        };
+      }
+
+      function rk4Step(p, dt, mode) {
+        const k1 = deriv(p, mode);
+        const k2 = deriv({ x: p.x + 0.5 * dt * k1.x, y: p.y + 0.5 * dt * k1.y, z: p.z + 0.5 * dt * k1.z }, mode);
+        const k3 = deriv({ x: p.x + 0.5 * dt * k2.x, y: p.y + 0.5 * dt * k2.y, z: p.z + 0.5 * dt * k2.z }, mode);
+        const k4 = deriv({ x: p.x + dt * k3.x, y: p.y + dt * k3.y, z: p.z + dt * k3.z }, mode);
+        return {
+          x: p.x + (dt / 6) * (k1.x + 2 * k2.x + 2 * k3.x + k4.x),
+          y: p.y + (dt / 6) * (k1.y + 2 * k2.y + 2 * k3.y + k4.y),
+          z: p.z + (dt / 6) * (k1.z + 2 * k2.z + 2 * k3.z + k4.z)
+        };
+      }
+
+      function stepAttractor() {
+        const dt = attractorMode === 'lorenz' ? 0.0055 : 0.022;
+        state = rk4Step(state, dt, attractorMode);
+        shadow = rk4Step(shadow, dt, attractorMode);
+
+        // Benettin renormalization for real finite-time maximal Lyapunov exponent
+        const dx = shadow.x - state.x;
+        const dy = shadow.y - state.y;
+        const dz = shadow.z - state.z;
+        const dist = Math.hypot(dx, dy, dz) || EPS;
+        lyapSum += Math.log(dist / EPS);
+        lyapTime += dt;
+        const scale = EPS / dist;
+        shadow.x = state.x + dx * scale;
+        shadow.y = state.y + dy * scale;
+        shadow.z = state.z + dz * scale;
+
+        if (lyapTime > 0.5) {
+          const inst = lyapSum / lyapTime;
+          lyapEstimate = lyapEstimate * 0.96 + inst * 0.04;
+          if (lyapTime > 12) {
+            lyapSum *= 0.5;
+            lyapTime *= 0.5;
+          }
+        }
+
+        // Normalize into [-1, 1] bounding sphere
+        let nx, ny, nz;
+        if (attractorMode === 'lorenz') {
+          nx = state.x / 23;
+          ny = state.y / 26;
+          nz = (state.z - 25) / 23;
+        } else {
+          nx = state.x / 13;
+          ny = state.y / 13;
+          nz = (state.z - 8) / 14;
+        }
+
+        trail.push({ x: nx, y: ny, z: nz });
+        if (trail.length > MAX_TRAIL) trail.shift();
+      }
+
+      function seedAttractor(mode) {
+        attractorMode = mode;
+        trail.length = 0;
+        lyapSum = 0;
+        lyapTime = 0;
+        if (mode === 'lorenz') {
+          state = { x: 1.2, y: 2.1, z: 22.0 };
+          lyapEstimate = 0.9056;
+          chamberEq.innerHTML = 'dx/dt = &sigma;(y &minus; x) &middot; &sigma;=10 &rho;=28 &beta;=8/3';
+        } else {
+          state = { x: 0.6, y: 0.4, z: 0.2 };
+          lyapEstimate = 0.0714;
+          chamberEq.innerHTML = 'dx/dt = &minus;y &minus; z &middot; a=0.2 b=0.2 c=5.7';
+        }
+        shadow = { x: state.x + EPS, y: state.y, z: state.z };
+        // Warm-up transient + prefill crisp engraving trail immediately on first paint
+        for (let i = 0; i < 420; i++) stepAttractor();
+        trail.length = 0;
+        for (let i = 0; i < 1150; i++) stepAttractor();
+      }
+
+      seedAttractor('lorenz');
+
+      btnLorenz.addEventListener('click', () => {
+        if (attractorMode === 'lorenz') return;
+        btnLorenz.setAttribute('aria-pressed', 'true');
+        btnRossler.setAttribute('aria-pressed', 'false');
+        seedAttractor('lorenz');
+      });
+
+      btnRossler.addEventListener('click', () => {
+        if (attractorMode === 'rossler') return;
+        btnLorenz.setAttribute('aria-pressed', 'false');
+        btnRossler.setAttribute('aria-pressed', 'true');
+        seedAttractor('rossler');
+      });
+
+      /* --- Pointer Coupling & Polar Sextant State --- */
+      const pointer = {
+        active: false,
+        nx: 0,
+        ny: 0,
+        r: 0.618,
+        thetaDeg: 42.4,
+        targetYaw: 0.35,
+        targetPitch: 0.42,
+        yaw: 0.35,
+        pitch: 0.42,
+        alidadeDeg: 42.4
+      };
+
+      function handleAstroPointer(clientX, clientY) {
+        const rect = astroInstrument.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const rad = rect.width / 2;
+        const dx = (clientX - cx) / rad;
+        const dy = (clientY - cy) / rad;
+        const dist = Math.min(1.0, Math.hypot(dx, dy));
+        let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+
+        pointer.active = true;
+        pointer.nx = Math.max(-1, Math.min(1, dx));
+        pointer.ny = Math.max(-1, Math.min(1, dy));
+        pointer.r = dist;
+        pointer.thetaDeg = deg;
+        pointer.targetYaw = pointer.nx * 1.15;
+        pointer.targetPitch = 0.42 + pointer.ny * 0.95;
+      }
+
+      astroStage.addEventListener('pointermove', (e) => handleAstroPointer(e.clientX, e.clientY));
+      astroStage.addEventListener('pointerdown', (e) => handleAstroPointer(e.clientX, e.clientY));
+      astroStage.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      /* --- High-DPI Canvas Resize Sync --- */
+      let astroW = 480;
+      let astroH = 480;
+      let astroCtx = astroCanvas.getContext('2d');
+
+      function resizeAstroCanvas() {
+        const w = astroInstrument.clientWidth;
+        const h = astroInstrument.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        astroW = w;
+        astroH = h;
+        astroCanvas.width = Math.round(w * dpr);
+        astroCanvas.height = Math.round(h * dpr);
+        astroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* =======================================================================
+         4. MARGINALIA L2 ORDER-BOOK SEISMOGRAPH (HIGH-DPI CANVAS)
+         ======================================================================= */
+      const seismoWell = document.getElementById('seismograph-well');
+      const seismoCanvas = document.getElementById('seismograph-canvas');
+      const seismoCtx = seismoCanvas.getContext('2d');
+      const mEpoch = document.getElementById('m-epoch');
+      const mSpread = document.getElementById('m-spread');
+      const mObi = document.getElementById('m-obi');
+      const mRegime = document.getElementById('m-regime');
+      const btnShock = document.getElementById('btn-inject-shock');
+      const invLines = Array.from(document.querySelectorAll('#marginalia-invariants .invariant-line'));
+
+      let seismoW = 204;
+      let seismoH = 360;
+      const SEISMO_LEN = 260;
+      const seismoBid = new Float32Array(SEISMO_LEN);
+      const seismoAsk = new Float32Array(SEISMO_LEN);
+      const seismoShockMark = new Uint8Array(SEISMO_LEN);
+      let shockEnergy = 0;
+      let seismoPhase = 0;
+      let spreadBps = 1.42;
+      let obiVal = 0.08;
+
+      function triggerLiquidityShock(strength = 1.0) {
+        shockEnergy = Math.min(1.6, shockEnergy + strength);
+      }
+
+      if (btnShock) btnShock.addEventListener('click', () => triggerLiquidityShock(1.15));
+      if (seismoWell) seismoWell.addEventListener('click', () => triggerLiquidityShock(1.05));
+
+      function resizeSeismoCanvas() {
+        const w = seismoWell.clientWidth;
+        const h = seismoWell.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        seismoW = w;
+        seismoH = h;
+        seismoCanvas.width = Math.round(w * dpr);
+        seismoCanvas.height = Math.round(h * dpr);
+        seismoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Pre-populate subtle organic seismograph trace
+      for (let i = 0; i < SEISMO_LEN; i++) {
+        seismoPhase += 0.14;
+        const micro = Math.sin(seismoPhase) * 0.09 + Math.sin(seismoPhase * 2.71) * 0.05;
+        seismoBid[i] = micro - 0.14;
+        seismoAsk[i] = micro + 0.14;
+      }
+
+      function stepSeismograph() {
+        seismoPhase += 0.16;
+        // Occasional natural endogenous liquidity withdrawal tremor
+        if (Math.random() < 0.0045 && shockEnergy < 0.15) {
+          shockEnergy = 0.72 + Math.random() * 0.45;
+        }
+        shockEnergy *= 0.968;
+
+        const tremor =
+          Math.sin(seismoPhase * 1.13) * 0.08 +
+          Math.sin(seismoPhase * 3.17) * 0.045 +
+          (Math.random() - 0.5) * (0.09 + shockEnergy * 0.62);
+
+        const asymSpread = 0.12 + shockEnergy * 0.48 + Math.abs(Math.sin(seismoPhase * 0.47)) * 0.05;
+        const bias = Math.sin(seismoPhase * 0.29) * 0.12 - shockEnergy * 0.18;
+
+        // Shift ring buffer
+        for (let i = SEISMO_LEN - 1; i > 0; i--) {
+          seismoBid[i] = seismoBid[i - 1];
+          seismoAsk[i] = seismoAsk[i - 1];
+          seismoShockMark[i] = seismoShockMark[i - 1];
+        }
+
+        seismoBid[0] = Math.max(-0.92, Math.min(0.92, bias + tremor - asymSpread));
+        seismoAsk[0] = Math.max(-0.92, Math.min(0.92, bias + tremor + asymSpread));
+        seismoShockMark[0] = shockEnergy > 0.55 ? 1 : 0;
+
+        spreadBps = 0.85 + asymSpread * 24.5;
+        obiVal = Math.max(-0.98, Math.min(0.98, bias * 2.1 + (Math.random() - 0.5) * 0.06));
+      }
+
+      function renderSeismograph() {
+        const ctx = seismoCtx;
+        const w = seismoW;
+        const h = seismoH;
+        const horizontal = w > h * 1.35;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Millimeter archival seismometer graticule
+        ctx.strokeStyle = palette.rule;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        if (!horizontal) {
+          const midX = w * 0.5;
+          ctx.moveTo(midX, 0);
+          ctx.lineTo(midX, h);
+          for (let y = 16; y < h; y += 22) {
+            ctx.moveTo(midX - 5, y);
+            ctx.lineTo(midX + 5, y);
+          }
+          // Quarter depth bounds
+          ctx.moveTo(w * 0.2, 0);
+          ctx.lineTo(w * 0.2, h);
+          ctx.moveTo(w * 0.8, 0);
+          ctx.lineTo(w * 0.8, h);
+        } else {
+          const midY = h * 0.5;
+          ctx.moveTo(0, midY);
+          ctx.lineTo(w, midY);
+          for (let x = 20; x < w; x += 28) {
+            ctx.moveTo(x, midY - 5);
+            ctx.lineTo(x, midY + 5);
+          }
+        }
+        ctx.stroke();
+
+        // Draw Bid & Ask L2 depth needles
+        function drawTrace(arr, color, width, alpha) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          for (let i = 0; i < SEISMO_LEN; i++) {
+            const t = i / (SEISMO_LEN - 1);
+            if (!horizontal) {
+              const x = w * 0.5 + arr[i] * (w * 0.42);
+              const y = 14 + t * (h - 32);
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            } else {
+              const x = 12 + (1 - t) * (w - 24);
+              const y = h * 0.5 + arr[i] * (h * 0.38);
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Subtle phosphor / verdigris bid-side envelope + iron-gall/copper ask-side ink needle
+        drawTrace(seismoBid, palette.phosphor, 1.0, palette.isNocturne ? 0.88 : 0.72);
+        drawTrace(seismoAsk, palette.ink, 1.05, palette.isNocturne ? 0.85 : 0.78);
+
+        // Highlight liquidity withdrawal shock marks in cinnabar/copper
+        ctx.save();
+        ctx.strokeStyle = palette.accent;
+        ctx.lineWidth = 0.9;
+        ctx.globalAlpha = 0.78;
+        for (let i = 0; i < SEISMO_LEN; i += 4) {
+          if (!seismoShockMark[i]) continue;
+          const t = i / (SEISMO_LEN - 1);
+          if (!horizontal) {
+            const y = 14 + t * (h - 32);
+            const x1 = w * 0.5 + seismoBid[i] * (w * 0.42);
+            const x2 = w * 0.5 + seismoAsk[i] * (w * 0.42);
+            ctx.beginPath();
+            ctx.moveTo(x1, y);
+            ctx.lineTo(x2, y);
+            ctx.stroke();
+          } else {
+            const x = 12 + (1 - t) * (w - 24);
+            const y1 = h * 0.5 + seismoBid[i] * (h * 0.38);
+            const y2 = h * 0.5 + seismoAsk[i] * (h * 0.38);
+            ctx.beginPath();
+            ctx.moveTo(x, y1);
+            ctx.lineTo(x, y2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Active stylus tip indicator
+        const tipX = !horizontal ? w * 0.5 + ((seismoBid[0] + seismoAsk[0]) * 0.5) * (w * 0.42) : w - 12;
+        const tipY = !horizontal ? 14 : h * 0.5 + ((seismoBid[0] + seismoAsk[0]) * 0.5) * (h * 0.38);
+        ctx.fillStyle = palette.accent;
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* =======================================================================
+         5. MASTER 60FPS ANIMATION LOOP (DPR-AWARE, VISIBILITY-PAUSED)
+         ======================================================================= */
+      const PHI = 1.61803398875;
+      const SQRT2 = Math.SQRT2;
+      let simTime = 0;
+      let frameCount = 0;
+      let rafId = null;
+
+      function renderAstrolabe(dtSec) {
+        simTime += dtSec;
+
+        // Advance attractor multiple RK4 substeps per frame for silky smooth curves
+        if (!prefersReducedMotion) {
+          const steps = attractorMode === 'lorenz' ? 3 : 2;
+          for (let s = 0; s < steps; s++) stepAttractor();
+        }
+
+        // Smooth camera yaw/pitch easing
+        const autoYaw = simTime * 0.16;
+        const autoPitch = 0.46 + Math.sin(simTime * 0.11) * 0.22;
+        const desiredYaw = pointer.active ? autoYaw * 0.2 + pointer.targetYaw : autoYaw;
+        const desiredPitch = pointer.active ? pointer.targetPitch : autoPitch;
+        pointer.yaw += (desiredYaw - pointer.yaw) * 0.06;
+        pointer.pitch += (desiredPitch - pointer.pitch) * 0.06;
+
+        const cosY = Math.cos(pointer.yaw);
+        const sinY = Math.sin(pointer.yaw);
+        const cosP = Math.cos(pointer.pitch);
+        const sinP = Math.sin(pointer.pitch);
+
+        const ctx = astroCtx;
+        const w = astroW;
+        const h = astroH;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const radius = w * 0.335;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle CRT phosphor aura under nocturnal mode only
+        if (palette.isNocturne) {
+          const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, w * 0.44);
+          grad.addColorStop(0, 'rgba(82, 122, 104, 0.11)');
+          grad.addColorStop(0.55, 'rgba(217, 125, 72, 0.045)');
+          grad.addColorStop(1, 'rgba(10, 10, 9, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Project and stroke the 3D strange attractor in age-graded segments
+        const total = trail.length;
+        const chunks = 26;
+        const chunkLen = Math.max(2, Math.floor(total / chunks));
+        let headX = cx;
+        let headY = cy;
+
+        for (let c = 0; c < chunks; c++) {
+          const start = c * chunkLen;
+          const end = c === chunks - 1 ? total - 1 : Math.min(total - 1, (c + 1) * chunkLen);
+          if (end <= start) continue;
+
+          const age = (c + 1) / chunks; // 0 = oldest, 1 = newest
+          ctx.beginPath();
+          for (let i = start; i <= end; i++) {
+            const p = trail[i];
+            // Rotate around Y then X
+            const rx = p.x * cosY - p.z * sinY;
+            const rz1 = p.x * sinY + p.z * cosY;
+            const ry = p.y * cosP - rz1 * sinP;
+            const rz = p.y * sinP + rz1 * cosP;
+
+            const persp = 3.2 / (3.2 - rz * 0.72);
+            const sx = cx + rx * radius * persp;
+            const sy = cy - ry * radius * persp;
+
+            if (i === start) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+
+            if (i === total - 1) {
+              headX = sx;
+              headY = sy;
+            }
+          }
+
+          if (palette.isNocturne) {
+            ctx.strokeStyle = age > 0.72 ? palette.accent : (age > 0.35 ? palette.phosphor : palette.ink);
+            ctx.globalAlpha = 0.08 + age * 0.84;
+          } else {
+            ctx.strokeStyle = age > 0.8 ? palette.accent : palette.ink;
+            ctx.globalAlpha = 0.07 + age * 0.76;
+          }
+          ctx.lineWidth = 0.55 + age * 1.15;
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 1;
+
+        // Luminous ink / phosphor attractor head reticle
+        ctx.beginPath();
+        ctx.arc(headX, headY, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = palette.accent;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(headX, headY, 7.5, 0, Math.PI * 2);
+        ctx.strokeStyle = palette.accent;
+        ctx.lineWidth = 0.75;
+        ctx.globalAlpha = 0.55;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Interactive cursor vernier ring & polar crosshair when hovering astrolabe
+        if (pointer.active) {
+          const px = cx + pointer.nx * (w * 0.5);
+          const py = cy + pointer.ny * (h * 0.5);
+          const pr = Math.hypot(px - cx, py - cy);
+
+          ctx.save();
+          ctx.strokeStyle = palette.accent;
+          ctx.lineWidth = 0.7;
+          ctx.setLineDash([3, 4]);
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(pr, w * 0.46), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Micro-crosshair at pointer
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(px - 8, py);
+          ctx.lineTo(px + 8, py);
+          ctx.moveTo(px, py - 8);
+          ctx.lineTo(px, py + 8);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Rotate SVG copperplate rings at irrational ratios (1 : Phi : sqrt(2))
+        if (!prefersReducedMotion) {
+          const baseDeg = simTime * 2.6;
+          if (ringOuter) ringOuter.setAttribute('transform', `rotate(${(baseDeg).toFixed(2)} 300 300)`);
+          if (ringEcliptic) ringEcliptic.setAttribute('transform', `rotate(${(-baseDeg * PHI * 0.65).toFixed(2)} 300 300)`);
+          if (ringInner) ringInner.setAttribute('transform', `rotate(${(baseDeg * SQRT2 * 0.9).toFixed(2)} 300 300)`);
+        }
+
+        // Smoothly lock SVG Alidade onto pointer azimuth or instantaneous trajectory azimuth
+        let targetAzimuth;
+        if (pointer.active) {
+          targetAzimuth = pointer.thetaDeg;
+        } else {
+          let trajDeg = (Math.atan2(headY - cy, headX - cx) * 180) / Math.PI + 90;
+          if (trajDeg < 0) trajDeg += 360;
+          targetAzimuth = trajDeg;
+        }
+        // Shortest angular interpolation
+        let diff = ((targetAzimuth - pointer.alidadeDeg + 540) % 360) - 180;
+        pointer.alidadeDeg = (pointer.alidadeDeg + diff * 0.1 + 360) % 360;
+        if (alidadeGroup) {
+          alidadeGroup.setAttribute('transform', `rotate(${pointer.alidadeDeg.toFixed(2)} 300 300)`);
+        }
+
+        // Update monospace readouts every 6 frames (~10Hz) for crisp legibility
+        if (frameCount % 6 === 0) {
+          const dispR = pointer.active
+            ? pointer.r
+            : Math.min(1, Math.hypot(headX - cx, headY - cy) / (w * 0.44));
+          const dispTheta = pointer.active ? pointer.thetaDeg : pointer.alidadeDeg;
+          const romans = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+          const sector = romans[Math.floor((dispTheta % 360) / 30)];
+
+          readoutR.textContent = dispR.toFixed(4) + ' AU';
+          readoutTheta.textContent = dispTheta.toFixed(1).padStart(5, '0') + '° · ' + sector;
+          readoutLambda.textContent = (lyapEstimate >= 0 ? '+' : '') + lyapEstimate.toFixed(4);
+          readoutLock.textContent = pointer.active ? 'SEXTANT COUPLED' : 'SIDEREAL DRIFT';
+
+          const yawDeg = ((pointer.yaw * 180) / Math.PI).toFixed(1);
+          const pitchDeg = ((pointer.pitch * 180) / Math.PI).toFixed(1);
+          chamberProjection.textContent = `YAW ${yawDeg >= 0 ? '+' : ''}${yawDeg}° · PITCH ${pitchDeg >= 0 ? '+' : ''}${pitchDeg}°`;
+        }
+      }
+
+      function updateTelemetryReadout() {
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (mEpoch) mEpoch.textContent = String(nowSec);
+        if (mSpread) {
+          mSpread.textContent = spreadBps.toFixed(2) + ' bp';
+          mSpread.classList.toggle('m-row__v--alert', spreadBps > 6.5);
+        }
+        if (mObi) {
+          mObi.textContent = (obiVal >= 0 ? '+' : '') + obiVal.toFixed(3);
+        }
+        if (mRegime) {
+          const stateText = shockEnergy > 0.52 ? 'WITHDRAWAL' : (shockEnergy > 0.22 ? 'TREMOR' : 'LAMINAR');
+          mRegime.textContent = stateText;
+          mRegime.classList.toggle('m-row__v--alert', shockEnergy > 0.52);
+        }
+        // Subtle invariant assertion heartbeat highlight
+        const activeIdx = Math.floor(nowSec / 3) % invLines.length;
+        invLines.forEach((line, idx) => {
+          line.classList.toggle('invariant-line--active', idx === activeIdx);
+        });
+      }
+
+      let lastTs = performance.now();
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        frameCount++;
+
+        renderAstrolabe(dt);
+        if (!prefersReducedMotion && frameCount % 2 === 0) {
+          stepSeismograph();
+        }
+        renderSeismograph();
+
+        if (frameCount % 15 === 0) {
+          updateTelemetryReadout();
+        }
+
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (rafId !== null) return;
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function stopLoop() {
+        if (rafId === null) return;
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+
+      const ro = new ResizeObserver(() => {
+        syncColophonOffset();
+        resizeAstroCanvas();
+        resizeSeismoCanvas();
+        renderAstrolabe(0);
+        renderSeismograph();
+      });
+
+      ro.observe(astroInstrument);
+      ro.observe(seismoWell);
+      if (topColophon) ro.observe(topColophon);
+
+      syncColophonOffset();
+      resizeAstroCanvas();
+      resizeSeismoCanvas();
+      updateTelemetryReadout();
+      renderAstrolabe(0);
+      renderSeismograph();
+      startLoop();
+    })();
+  </script>
+</body>
+</html>
